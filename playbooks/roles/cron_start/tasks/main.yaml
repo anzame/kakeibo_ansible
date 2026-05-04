@@ -1,0 +1,10 @@
+- name: cron-setup
+  ansible.builtin.cron:
+    name: "run kakeibo spring-batch monthly"
+    user: springbatch
+    minute: "0"
+    hour: "3"
+    day: "1"
+    month: "*"
+    weekday: "*"
+    job: "cd /opt/kakeibo-batch && /usr/bin/java -jar kakeibo-batch.jar >> /var/log/kakeibo-batch/batch.log 2>&1""

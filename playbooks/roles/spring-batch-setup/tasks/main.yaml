@@ -1,0 +1,23 @@
+- name: Install Java
+  ansible.builtin.apt:
+    name: openjdk-21
+    state: present
+    update_cache: true
+
+- name: create batch user
+  ansible.builtin.user:
+    name: springbatch
+    system: true
+    shell: /usr/sbin/nologin
+    create_home: false
+
+- name: create app directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: springbatch
+    group: springbatch
+    mode: "0755"
+  loop:
+    - /opt/kakeibo-batch
+    - /var/log/kakeibo-batch
