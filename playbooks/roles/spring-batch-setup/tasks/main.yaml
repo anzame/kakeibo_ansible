@@ -1,8 +1,38 @@
 - name: Install Java
   ansible.builtin.apt:
-    name: openjdk-21
+    name: default-jre-headless
     state: present
     update_cache: true
+
+- name: Install MySQL dependencies
+  ansible.builtin.apt:
+    name:
+      - mysql-server
+      - python3-pymysql
+    state: present
+    update_cache: true
+
+- name: Start and enable MySQL
+  ansible.builtin.service:
+    name: mysql
+    state: started
+    enabled: true
+
+- name: create kakeibo DB
+  community.mysql.mysql_db:
+    name: "{{ kakeibo_db_name }}"
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+
+- name: create kakeibo DB user
+  community.mysql.mysql_user:
+    name: "{{ kakeibo_db_user }}"
+    plugin: caching_sha2_password
+    plugin_auth_string: "{{ kakeibo_db_password }}"
+    priv: "{{ kakeibo_db_name }}.*:ALL"
+    host: localhost
+    state: present
+    login_unix_socket: /var/run/mysqld/mysqld.sock
 
 - name: create batch user
   ansible.builtin.user:

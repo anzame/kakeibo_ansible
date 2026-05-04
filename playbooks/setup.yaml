@@ -1,0 +1,5 @@
+- name: Setup Spring Batch Server
+  hosts: ubuntu_host01
+  become: true
+  roles:
+    - spring-batch-setup
